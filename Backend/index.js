@@ -40,6 +40,14 @@ async function startServer() {
     await connectToDatabase();
     app.listen(PORT, () => {
       console.log(`Server is running on port ${PORT}`);
+
+      const keepAliveBase = process.env.RENDER_EXTERNAL_URL || process.env.KEEP_ALIVE_URL;
+      if (config.NODE_ENV === "production" && keepAliveBase) {
+        const healthUrl = `${keepAliveBase.replace(/\/+$/, "")}/api/health`;
+        setInterval(() => {
+          fetch(healthUrl).catch(() => {});
+        }, 14 * 60 * 1000);
+      }
     });
   } catch (error) {
     console.error("Failed to start server:", error.message);
