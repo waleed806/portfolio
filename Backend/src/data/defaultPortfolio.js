@@ -7,8 +7,6 @@ const DEFAULT_PORTFOLIO = {
       { label: "Projects", href: "#projects" },
       { label: "Contact", href: "#contact" },
     ],
-    resumeLabel: "Resume",
-    resumeUrl: "/Waleed_Ahmad_Sofi_Resume.pdf",
     footerText: "© 2026 Waleed Ahmad Sofi",
   },
   hero: {

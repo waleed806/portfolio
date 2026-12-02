@@ -28,36 +28,6 @@ export function SiteEditor({ site, onChange }) {
               onChange={(e) => setField("footerText", e.target.value)}
             />
           </div>
-          <div className="adm-field">
-            <label>Resume Button Label</label>
-            <input
-              type="text"
-              value={site.resumeLabel}
-              onChange={(e) => setField("resumeLabel", e.target.value)}
-            />
-          </div>
-          <div className="adm-field">
-            <label>Resume URL or PDF Upload</label>
-            <div className="adm-row">
-              <input
-                type="text"
-                value={site.resumeUrl}
-                onChange={(e) => setField("resumeUrl", e.target.value)}
-                placeholder="/Waleed_Ahmad_Sofi_Resume.pdf"
-              />
-              <label className="adm-btn sm" style={{ cursor: "pointer", whiteSpace: "nowrap" }}>
-                <FiUpload /> Upload
-                <input
-                  type="file"
-                  accept=".pdf,application/pdf"
-                  hidden
-                  onChange={(e) =>
-                    readFileAsDataUrl(e.target.files?.[0], (url) => setField("resumeUrl", url))
-                  }
-                />
-              </label>
-            </div>
-          </div>
         </div>
       </div>
 

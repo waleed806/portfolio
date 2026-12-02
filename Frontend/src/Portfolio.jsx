@@ -74,7 +74,7 @@ function RotatingWord({ words }) {
   );
 }
 
-function ContactForm({ email, submitLabel, statusMessage }) {
+function ContactForm({ submitLabel, statusMessage }) {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const onSubmit = async (e) => {
@@ -87,14 +87,13 @@ function ContactForm({ email, submitLabel, statusMessage }) {
     const message = String(d.get("message") || "").trim();
 
     setSending(true);
+    setStatus("");
     try {
       await submitContactMessage({ name, email: senderEmail, message });
-      setStatus("Message sent! Thank you for reaching out.");
+      setStatus(statusMessage || "Message sent! Thank you for reaching out.");
       f.reset();
-    } catch {
-      const body = `Name: ${name}\nEmail: ${senderEmail}\n\n${message}`;
-      setStatus(statusMessage || "Opening your email app. Press send there to finish.");
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent("Message from " + name)}&body=${encodeURIComponent(body)}`;
+    } catch (err) {
+      setStatus(err.message || "Could not send message. Please try again.");
     } finally {
       setSending(false);
     }
@@ -155,13 +154,6 @@ export default function Portfolio() {
                 <a href={link.href}>{link.label}</a>
               </li>
             ))}
-            {site.resumeUrl && (
-              <li>
-                <a className="nres" href={site.resumeUrl} download>
-                  {site.resumeLabel || "Resume"}
-                </a>
-              </li>
-            )}
           </ul>
         </div>
       </nav>
@@ -321,7 +313,6 @@ export default function Portfolio() {
               <h2>{contact.title}</h2>
               <p className="ci-lead">{contact.lead}</p>
               <ContactForm
-                email={contact.email}
                 submitLabel={contact.submitLabel}
                 statusMessage={contact.statusMessage}
               />
@@ -375,8 +366,6 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .pf nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
 .pf nav a{text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s}
 .pf nav a:hover{color:var(--ink)}
-.pf .nres{color:var(--ink);font-weight:500;padding:6px 14px;border:1px solid var(--ink);border-radius:6px;transition:background .2s}
-.pf nav a.nres:hover{background:var(--soft)}
 .pf section{max-width:960px;margin:auto;padding:80px 24px}
 .pf h2{font-size:28px;letter-spacing:-.02em;margin:0 0 24px}
 .pf .div{width:calc(100% - 48px);max-width:912px;margin:0 auto;border:0;border-top:1px solid var(--line);height:0}
@@ -428,7 +417,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .pf .chips li{display:flex;align-items:center;gap:8px;padding:5px 14px;border:1px solid var(--line);border-radius:6px;font-size:14px;transition:transform .2s,border-color .2s}
 .pf .chips li:hover{transform:translateY(-2px);border-color:var(--ink)}
 .pf .chips li.l{border-style:dashed;color:var(--mute)}
-.pf .ic{width:16px;height:16px;fill:currentColor;flex:none}
+.pf .ic{width:16px;height:16px;flex:none}
 .pf .gl{font:600 11px ui-monospace,monospace;font-style:normal;color:#444;min-width:16px;text-align:center}
 
 /* Projects */
@@ -509,7 +498,6 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
   .pf nav .in{justify-content:flex-end}
   .pf nav ul{gap:12px}
   .pf nav a{font-size:14px}
-  .pf .nres{padding:5px 11px}
 }
 @media(prefers-reduced-motion:reduce){
   .pf *{animation:none!important;transition:none!important}
