@@ -3,6 +3,7 @@ const DEFAULT_PORTFOLIO = require("../data/defaultPortfolio");
 const AppError = require("../utils/AppError");
 
 const SECTIONS = ["site", "hero", "about", "skills", "projects", "contact"];
+let cachedPortfolio = null;
 
 function pickSections(doc) {
   const out = {};
@@ -14,11 +15,15 @@ function pickSections(doc) {
 
 async function getPortfolio(req, res, next) {
   try {
+    if (cachedPortfolio) {
+      return res.json(cachedPortfolio);
+    }
     let doc = await Portfolio.findOne({ key: "main" }).lean();
     if (!doc) {
       doc = await Portfolio.create({ key: "main", ...DEFAULT_PORTFOLIO });
     }
-    res.json(pickSections(doc));
+    cachedPortfolio = pickSections(doc);
+    res.json(cachedPortfolio);
   } catch (err) {
     next(err);
   }
@@ -47,7 +52,8 @@ async function updatePortfolio(req, res, next) {
       { new: true, upsert: true, runValidators: true }
     ).lean();
 
-    res.json(pickSections(updated));
+    cachedPortfolio = pickSections(updated);
+    res.json(cachedPortfolio);
   } catch (err) {
     next(err);
   }
@@ -61,7 +67,8 @@ async function resetPortfolio(req, res, next) {
       { new: true, upsert: true }
     ).lean();
 
-    res.json(pickSections(resetDoc));
+    cachedPortfolio = pickSections(resetDoc);
+    res.json(cachedPortfolio);
   } catch (err) {
     next(err);
   }

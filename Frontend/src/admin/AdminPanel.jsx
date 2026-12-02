@@ -330,7 +330,10 @@ export default function AdminPanel({ onNavigateHome }) {
                 <h2>Contact Form Messages</h2>
               </div>
               {loadingMsgs ? (
-                <p style={{ margin: 0, color: "var(--mute)" }}>Loading messages...</p>
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  <div className="adm-skl" style={{ height: 76 }} />
+                  <div className="adm-skl" style={{ height: 76 }} />
+                </div>
               ) : messages.length === 0 ? (
                 <p style={{ margin: 0, color: "var(--mute)" }}>No messages yet.</p>
               ) : (

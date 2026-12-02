@@ -245,6 +245,14 @@ function mergeDefaults(defaults, stored) {
   return result;
 }
 
+export function hasCachedPortfolioData() {
+  try {
+    return Boolean(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
+
 export function loadPortfolioData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);

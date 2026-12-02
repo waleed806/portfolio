@@ -347,9 +347,26 @@
   height: 64px;
   border-radius: 12px;
   object-fit: cover;
+  object-position: center 20%;
   border: 1px solid var(--line);
   background: var(--soft);
   flex: none;
+}
+
+.adm-skl {
+  background: linear-gradient(90deg, #f0f0f2 25%, #e4e4e7 37%, #f0f0f2 63%);
+  background-size: 400% 100%;
+  animation: adm-shimmer 1.4s ease infinite;
+  border-radius: 7px;
+}
+
+@keyframes adm-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
 }
 
 .adm-check {
