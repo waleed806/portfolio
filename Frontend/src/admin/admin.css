@@ -14,6 +14,7 @@
   font: 14px/1.5 Inter, system-ui, -apple-system, sans-serif;
   display: grid;
   grid-template-columns: 240px 1fr;
+  overflow-x: hidden;
 }
 
 .adm-wrap *,
@@ -114,7 +115,9 @@
 .adm-top-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
 }
 
 .adm-top-title h1 {
@@ -150,6 +153,7 @@
 .adm-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   padding: 8px 14px;
   border-radius: 7px;
@@ -188,7 +192,7 @@
 }
 
 .adm-btn.sm {
-  padding: 5px 10px;
+  padding: 6px 10px;
   font-size: 12px;
 }
 
@@ -209,13 +213,15 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 .adm-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
@@ -237,6 +243,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .adm-field.full {
@@ -254,9 +261,11 @@
 .adm-field input[type="text"],
 .adm-field input[type="email"],
 .adm-field input[type="url"],
+.adm-field input[type="password"],
 .adm-field select,
 .adm-field textarea {
   width: 100%;
+  min-width: 0;
   padding: 9px 12px;
   border: 1px solid var(--line);
   border-radius: 7px;
@@ -287,6 +296,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+}
+
+.adm-row > input,
+.adm-row > select,
+.adm-row > textarea {
+  min-width: 0;
 }
 
 .adm-subcard {
@@ -297,6 +313,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .adm-icon-grid {
@@ -332,6 +349,7 @@
   object-fit: cover;
   border: 1px solid var(--line);
   background: var(--soft);
+  flex: none;
 }
 
 .adm-check {
@@ -358,19 +376,66 @@
     height: auto;
     border-right: 0;
     border-bottom: 1px solid var(--line);
+    padding: 14px;
+    gap: 12px;
+  }
+  .adm-brand {
+    padding: 0;
   }
   .adm-nav {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    gap: 6px;
   }
   .adm-nav button {
     width: auto;
+    flex: none;
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  .adm-side-foot {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-top: 10px;
+  }
+  .adm-side-foot > * {
+    flex: 1 1 120px;
+    font-size: 13px;
+    padding: 7px 10px;
   }
   .adm-grid {
     grid-template-columns: 1fr;
   }
-  .adm-top,
+  .adm-top {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .adm-actions .adm-btn.primary {
+    width: 100%;
+  }
   .adm-content {
-    padding: 16px;
+    padding: 14px;
+    gap: 14px;
+  }
+  .adm-card {
+    padding: 14px;
+  }
+  .adm-subcard {
+    padding: 12px;
+  }
+  .adm-row {
+    flex-wrap: wrap;
+  }
+  .adm-row > input,
+  .adm-row > select,
+  .adm-row > textarea {
+    flex: 1 1 100% !important;
+    width: 100% !important;
   }
 }
